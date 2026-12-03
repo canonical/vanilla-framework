@@ -8,7 +8,7 @@ Links are used to embed actions or pathways to more information, allowing users 
 
 ## Default
 
-Default links are a color defined by the current theme.
+Default links use the theme's link colour (`#06c` in light and paper themes, `#69c` in dark theme) with an underline on hover and a focus outline when focused. Use default links for inline links within text as well as standalone links.
 
 <div class="embedded-example"><a href="/docs/examples/base/typography/links/" class="js-example">
 View example of the default link pattern
@@ -16,7 +16,7 @@ View example of the default link pattern
 
 ## Soft
 
-The `.p-link--soft` class uses the default text colour instead of link colour, and should be used on hyperlinks where many links are grouped together, such as a link cloud.
+The `.p-link--soft` class uses the default text colour instead of the link colour at rest (changing to the link colour with an underline on hover). It should be used on hyperlinks where many links are grouped together, such as a link cloud or navigation list, and should not be used inline within body text where it would be indistinguishable from surrounding text.
 
 <div class="embedded-example"><a href="/docs/examples/patterns/links/links-soft/" class="js-example">
 View example of the soft link pattern
@@ -24,7 +24,9 @@ View example of the soft link pattern
 
 ## Dark
 
-Links fully support the theming class names and will change colour based on the theme of their parent container.
+Links fully support Vanilla's theming classes and automatically change colour based on the theme of their parent container (for example, `.is-dark` on a parent container or `<body>`).
+
+In dark theme, default links use a lighter blue (`#69c`, and `#a679d2` when visited) instead of the light-theme blue (`#06c`). On dark theme backgrounds (`#262626`) and solid dark surfaces (`#2d2d2d` or darker), `#69c` achieves at least a 4.5:1 contrast ratio against the background and a 3:1 contrast ratio against surrounding white text. Use standard links inside a dark-themed container for links on dark backgrounds.
 
 [View example of the dark link pattern](/docs/examples/patterns/links/default?theme=dark).
 
@@ -37,7 +39,9 @@ Links fully support the theming class names and will change colour based on the 
   </div>
 </div>
 
-When links are surrounded by regular, non-clickable text on backgrounds dark lighter than #2d2d2d, where it is impossible to obtain a blue colour that simultaneously has 3:1 contrast with surrounding white text, and at the same time, 4.5:1 contrast with the background (as per [WCAG rule 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)), for example on top of gradients or photographs, use the `.p-link--inverted` class.
+For standard dark surfaces (`#2d2d2d` or darker), use default links inside a dark-themed container (`.is-dark`) instead of `.p-link--inverted`.
+
+The `.p-link--inverted` class was previously intended for inline links on dark backgrounds lighter than `#2d2d2d`, gradients, or photographs, where a blue colour cannot simultaneously achieve a 4.5:1 contrast ratio against the background and a 3:1 contrast ratio against surrounding white text (see [WCAG 1.4.1: Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) and [WCAG 1.4.3: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)). Because `.p-link--inverted` uses the theme's default text colour, it renders in bold with an underline so it remains distinguishable from surrounding text without relying on colour alone. Where possible, place content over a solid dark surface or overlay with `.is-dark` and use standard links.
 
 <div class="embedded-example"><a href="/docs/examples/patterns/links/links-inverted/" class="js-example">
 View example of the inverted link pattern

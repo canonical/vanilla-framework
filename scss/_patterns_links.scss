@@ -18,18 +18,23 @@
     }
   }
 
-  // "inverted" links are meant for undefined dark backgrounds
-  // and they use the default text color
+  // "inverted" links (deprecated) are meant for undefined dark backgrounds
+  // and use the default text colour with an underline so they do not rely on colour or weight alone
   .p-link--inverted {
     color: $colors--theme--text-default;
     font-weight: $font-weight-bold;
-
-    &:hover {
-      color: $colors--theme--text-default;
-    }
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.075em;
 
     &:visited {
       color: $colors--theme--text-muted;
+    }
+
+    &:hover,
+    &:active {
+      color: $colors--theme--text-default;
+      text-decoration-thickness: 2px;
     }
   }
 

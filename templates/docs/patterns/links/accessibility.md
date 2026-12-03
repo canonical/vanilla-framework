@@ -34,9 +34,19 @@ This component strives to follow [WCAG 2.2 (level AA) guidelines](https://www.w3
 
 Note: It’s important to use button and link elements accurately. Controls with button-like behaviour (e.g. opening models, submitting forms) should be designed like buttons using the button element, and regular text links (e.g. going to an external page) should be designed like text links using the link element.
 
+#### Colour contrast and dark backgrounds
+
+- Ensure links remain distinguishable from surrounding text without relying on colour alone (see [WCAG 1.4.1: Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)).
+- On dark backgrounds, apply the `.is-dark` theme class on the page or parent container so default links use the dark-theme blue (`#69c`, and `#a679d2` for visited links) instead of the light-theme blue (`#06c`), which lacks sufficient contrast on dark surfaces.
+- Avoid using `.p-link--soft` inline within body text, as it uses the default text colour and has no underline at rest. Reserve `.p-link--soft` for grouped navigation or link clouds where the link role is clear from context.
+- `.p-link--inverted` is deprecated in favour of standard links in dark theme. Where legacy `.p-link--inverted` links are used on variable dark backgrounds or imagery, they render in the theme's default text colour with bold weight and an underline so they remain distinguishable from surrounding text, and must still maintain sufficient contrast against the background behind them.
+- Preserve clearly visible keyboard focus outlines across light, paper, and dark themes.
+
 ## Resources
 
 - [WAI-ARIA practices: Links ](https://www.w3.org/WAI/ARIA/apg/patterns/link/)
 - [Yale usability & Web Accessibility - Links](https://usability.yale.edu/web-accessibility/articles/links)
 - Guidelines:
+  - [WCAG22 - Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color)
+  - [WCAG22 - Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum)
   - [WCAG22 - Link Purpose (in Context)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context)
