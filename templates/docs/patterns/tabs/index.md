@@ -6,7 +6,7 @@ context:
 
 Tabs organise and allow navigation between groups of content that are related and at the same level of hierarchy.
 
-To select the active tab add the attribute `aria-selected="true"` and that list item will have the correct styling.
+To mark the active tab, add `aria-current="page"` to the link when tabs are used as navigation, or `aria-selected="true"` to the tab when tabs control panes of content (`role="tab"`). Either attribute gives the item the correct styling.
 
 To horizontally align the tab list with other content, the whole tab set can be contained within a `.row` element to provide correct gutters.
 
@@ -14,7 +14,7 @@ There are two contexts in which this pattern can be used: as navigation, and as 
 
 ## Navigation
 
-The tabs pattern can be used as an alternative way to display a list of links.
+The tabs pattern can be used as an alternative way to display a list of links. Mark the link to the current page with `aria-current="page"`. Do not use `aria-selected` here, as it is not supported on links and is ignored by assistive technologies.
 
 <div class="embedded-example"><a href="/docs/examples/patterns/tabs/navigation" class="js-example">
 View example of the tabs navigation pattern
