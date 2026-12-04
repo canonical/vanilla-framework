@@ -338,4 +338,172 @@ $tooltip-overlay-top-border-radius: 0% 0% 100% 100%;
       }
     }
   }
+
+  @include vf-p-tooltips-viewport-aware;
+}
+
+// Keep tooltips within the viewport.
+//
+// Where the browser supports CSS anchor positioning, the message and its arrow
+// are positioned relative to the trigger, and the message stays within the
+// viewport:
+// - Messages that do not fit wrap.
+// - Start- and end-aligned tooltips (the default, `btm-right`, `top-left` and
+//   `top-right`) flip to the other side of the trigger, and move against the
+//   edge of the viewport if neither side fits.
+// - Left and right tooltips wrap to the space beside the trigger.
+// The arrow always stays against the trigger.
+// Other browsers keep the placement above, as do the centered tooltips: CSS
+// can keep a centered box within the viewport at its start edge, but not at its
+// end edge.
+$tooltip-gap: 13px; // distance between the trigger and the message
+
+// Position the message of a tooltip opening above or below its trigger
+@mixin vf-p-tooltip-vertical($vertical) {
+  @if $vertical == above {
+    bottom: calc(anchor(top) + #{$tooltip-gap});
+  } @else {
+    top: calc(anchor(bottom) + #{$tooltip-gap});
+  }
+}
+
+// Position the arrow of a tooltip opening above or below its trigger
+@mixin vf-p-tooltip-arrow-vertical($vertical) {
+  @if $vertical == above {
+    top: calc(anchor(top) - #{$tooltip-gap});
+  } @else {
+    top: calc(anchor(bottom) + #{$tooltip-gap} - #{$triangle-height});
+  }
+}
+
+// Shared by all tooltips that stay within the viewport
+@mixin vf-p-tooltip-anchored($selector) {
+  // A message wider than the viewport wraps. These have a low specificity, so
+  // that tooltips can still set their own width.
+  :where(#{$selector}) .p-tooltip__message {
+    max-width: calc(100% - #{2 * $sph--large});
+    white-space: pre-wrap;
+    width: max-content;
+  }
+
+  #{$selector} {
+    anchor-name: --p-tooltip;
+    anchor-scope: --p-tooltip;
+
+    .p-tooltip__message {
+      inset: auto;
+      margin: 0;
+      position: fixed;
+      position-anchor: --p-tooltip;
+      transform: none;
+
+      // The arrow stays against the trigger, wherever the message ends up
+      &::before {
+        bottom: auto;
+        margin: 0;
+        position: fixed;
+        position-anchor: --p-tooltip;
+        transform: none;
+      }
+    }
+  }
+}
+
+// Tooltips aligned with an edge of the trigger
+@mixin vf-p-tooltip-aligned($selector, $vertical, $inline) {
+  @include vf-p-tooltip-anchored($selector);
+
+  #{$selector} .p-tooltip__message {
+    position-try-fallbacks:
+      flip-inline,
+      --p-tooltip-fit-#{$vertical};
+
+    @include vf-p-tooltip-vertical($vertical);
+
+    @if $inline == start {
+      left: max(0px, calc(anchor(left) - #{2 * $triangle-height}));
+    } @else {
+      right: max(0px, calc(anchor(right) - #{2 * $triangle-height}));
+    }
+
+    &::before {
+      @include vf-p-tooltip-arrow-vertical($vertical);
+
+      @if $inline == start {
+        left: anchor(left);
+        right: auto;
+      } @else {
+        left: auto;
+        right: anchor(right);
+      }
+    }
+  }
+}
+
+// Tooltips beside the trigger
+@mixin vf-p-tooltip-beside($selector, $side) {
+  @include vf-p-tooltip-anchored($selector);
+
+  #{$selector} .p-tooltip__message {
+    align-self: anchor-center;
+    bottom: 0;
+    height: fit-content;
+    top: 0;
+    width: fit-content;
+
+    // Wrap to the space beside the trigger
+    @if $side == right {
+      justify-self: start;
+      left: calc(anchor(right) + 14px);
+      right: $sph--large;
+    } @else {
+      justify-self: end;
+      left: $sph--large;
+      right: calc(anchor(left) + #{2 * $triangle-height});
+    }
+
+    &::before {
+      margin-top: -$triangle-height;
+      top: anchor(center);
+
+      @if $side == right {
+        left: calc(anchor(right) - 2px);
+        right: auto;
+      } @else {
+        left: auto;
+        right: anchor(left);
+      }
+    }
+  }
+}
+
+@mixin vf-p-tooltips-viewport-aware {
+  @supports (anchor-name: --a) and (position-try-fallbacks: flip-inline) {
+    // Against the left edge of the viewport, where neither side of the trigger
+    // has room for the message
+    @position-try --p-tooltip-fit-above {
+      bottom: calc(anchor(top) + #{$tooltip-gap});
+      left: $sph--large;
+      right: auto;
+      top: auto;
+    }
+
+    @position-try --p-tooltip-fit-below {
+      bottom: auto;
+      left: $sph--large;
+      right: auto;
+      top: calc(anchor(bottom) + #{$tooltip-gap});
+    }
+
+    // Detached tooltips and the tooltips of the in-page navigation are
+    // positioned by other means
+    $not-positioned-elsewhere: ':not(.is-detached):not(.p-in-page-navigation__item)';
+
+    @include vf-p-tooltip-aligned('.p-tooltip#{$not-positioned-elsewhere}', below, start);
+    @include vf-p-tooltip-aligned('.p-tooltip--btm-right#{$not-positioned-elsewhere}', below, end);
+    @include vf-p-tooltip-aligned('.p-tooltip--top-left#{$not-positioned-elsewhere}', above, start);
+    @include vf-p-tooltip-aligned('.p-tooltip--top-right#{$not-positioned-elsewhere}', above, end);
+    @include vf-p-tooltip-beside('.p-tooltip--right#{$not-positioned-elsewhere}', right);
+    @include vf-p-tooltip-beside('.p-tooltip--left#{$not-positioned-elsewhere}', left);
+  }
 }
