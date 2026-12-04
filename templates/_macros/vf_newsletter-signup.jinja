@@ -5,7 +5,7 @@
       @param checkbox_id: Name for the checkbox field, used for agreeing to something before submitting the form. This may vary based on the backend used to collect form responses.
       @param checkbox_label: Label for the checkbox
       @param layout: Layout variant for the section. Options are "50-50", "25-75", "2-col", and "4-col". Default is "25-75".
-      @param form_id: Form ID
+      @param form_id: Marketo form ID, for example "4960". Used as the form element id and submitted as the "formid" value. A "mktoForm_" prefix is accepted and removed from the submitted value.
       @param form_action: Action URL for the form submission, typically the form endpoint.
       @param return_url: URL to return to after form submission
       @param top_rule_variant (string) (optional): Variant of the top rule, default is "default". Options are "muted", "highlighted", "default", "none".
@@ -98,7 +98,7 @@
                    value="{{ return_url }}" />
             <input type="hidden"
                    name="formid"
-                   value="{{ form_id }}" />
+                   value="{{ form_id | replace('mktoForm_', '') }}" />
             <input type="hidden"
                    name="productContext"
                    id="product-context"
