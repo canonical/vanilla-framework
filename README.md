@@ -58,7 +58,7 @@ If you don't want the whole framework, you can just `@include` specific [parts](
 
 Now run `yarn build-css`, which will convert any Sass files in the `src/` folder to CSS in the `dist/` folder.
 
-To watch for changes in your Sass files, add the following script to your `package.json`
+To watch for changes in your Sass files, add the following script to your `package.json:`
 
 ```
 "watch-css":  "yarn build-css && sass --load-path=node_modules -w src:dist --style=compressed"
