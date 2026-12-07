@@ -380,6 +380,7 @@ $tooltip-gap: 13px; // distance between the trigger and the message
   :where(#{$selector}) .p-tooltip__message {
     max-width: 100%;
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
     width: max-content;
   }
 
@@ -412,9 +413,10 @@ $tooltip-gap: 13px; // distance between the trigger and the message
 
   #{$selector} .p-tooltip__message {
     @if $inline == center {
-      position-try-fallbacks: --p-tooltip-fit-#{$vertical};
+position-try-fallbacks: flip-block;
     } @else {
       position-try-fallbacks:
+        flip-block,
         flip-inline,
         --p-tooltip-fit-#{$vertical};
     }
