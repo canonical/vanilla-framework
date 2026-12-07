@@ -348,14 +348,11 @@ $tooltip-overlay-top-border-radius: 0% 0% 100% 100%;
 // are positioned relative to the trigger, and the message stays within the
 // viewport:
 // - Messages that do not fit wrap.
-// - Start- and end-aligned tooltips (the default, `btm-right`, `top-left` and
-//   `top-right`) flip to the other side of the trigger, and move against the
-//   edge of the viewport if neither side fits.
+// - Top and bottom tooltips flip to the other side of the trigger, and move
+//   against the edge of the viewport if neither side fits.
 // - Left and right tooltips wrap to the space beside the trigger.
 // The arrow always stays against the trigger.
-// Other browsers keep the placement above, as do the centered tooltips: CSS
-// can keep a centered box within the viewport at its start edge, but not at its
-// end edge.
+// Other browsers keep the placement above.
 $tooltip-gap: 13px; // distance between the trigger and the message
 
 // Position the message of a tooltip opening above or below its trigger
@@ -378,10 +375,10 @@ $tooltip-gap: 13px; // distance between the trigger and the message
 
 // Shared by all tooltips that stay within the viewport
 @mixin vf-p-tooltip-anchored($selector) {
-  // A message wider than the viewport wraps. These have a low specificity, so
-  // that tooltips can still set their own width.
+  // A message wider than the viewport wraps. These have a
+  // low specificity, so that tooltips can still set their own width.
   :where(#{$selector}) .p-tooltip__message {
-    max-width: calc(100% - #{2 * $sph--large});
+    max-width: 100%;
     white-space: pre-wrap;
     width: max-content;
   }
@@ -414,16 +411,24 @@ $tooltip-gap: 13px; // distance between the trigger and the message
   @include vf-p-tooltip-anchored($selector);
 
   #{$selector} .p-tooltip__message {
-    position-try-fallbacks:
-      flip-inline,
-      --p-tooltip-fit-#{$vertical};
+    @if $inline == center {
+      position-try-fallbacks: --p-tooltip-fit-#{$vertical};
+    } @else {
+      position-try-fallbacks:
+        flip-inline,
+        --p-tooltip-fit-#{$vertical};
+    }
 
     @include vf-p-tooltip-vertical($vertical);
 
     @if $inline == start {
       left: max(0px, calc(anchor(left) - #{2 * $triangle-height}));
-    } @else {
+    } @else if $inline == end {
       right: max(0px, calc(anchor(right) - #{2 * $triangle-height}));
+    } @else {
+      justify-self: anchor-center;
+      left: 0;
+      right: 0;
     }
 
     &::before {
@@ -432,9 +437,13 @@ $tooltip-gap: 13px; // distance between the trigger and the message
       @if $inline == start {
         left: anchor(left);
         right: auto;
-      } @else {
+      } @else if $inline == end {
         left: auto;
         right: anchor(right);
+      } @else {
+        left: anchor(center);
+        margin-left: -$triangle-height;
+        right: auto;
       }
     }
   }
@@ -483,14 +492,16 @@ $tooltip-gap: 13px; // distance between the trigger and the message
     // has room for the message
     @position-try --p-tooltip-fit-above {
       bottom: calc(anchor(top) + #{$tooltip-gap});
-      left: $sph--large;
+      justify-self: normal;
+      left: 0;
       right: auto;
       top: auto;
     }
 
     @position-try --p-tooltip-fit-below {
       bottom: auto;
-      left: $sph--large;
+      justify-self: normal;
+      left: 0;
       right: auto;
       top: calc(anchor(bottom) + #{$tooltip-gap});
     }
@@ -500,8 +511,10 @@ $tooltip-gap: 13px; // distance between the trigger and the message
     $not-positioned-elsewhere: ':not(.is-detached):not(.p-in-page-navigation__item)';
 
     @include vf-p-tooltip-aligned('.p-tooltip#{$not-positioned-elsewhere}', below, start);
+    @include vf-p-tooltip-aligned('.p-tooltip--btm-center#{$not-positioned-elsewhere}', below, center);
     @include vf-p-tooltip-aligned('.p-tooltip--btm-right#{$not-positioned-elsewhere}', below, end);
     @include vf-p-tooltip-aligned('.p-tooltip--top-left#{$not-positioned-elsewhere}', above, start);
+    @include vf-p-tooltip-aligned('.p-tooltip--top-center#{$not-positioned-elsewhere}', above, center);
     @include vf-p-tooltip-aligned('.p-tooltip--top-right#{$not-positioned-elsewhere}', above, end);
     @include vf-p-tooltip-beside('.p-tooltip--right#{$not-positioned-elsewhere}', right);
     @include vf-p-tooltip-beside('.p-tooltip--left#{$not-positioned-elsewhere}', left);

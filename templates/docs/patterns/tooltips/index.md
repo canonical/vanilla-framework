@@ -31,10 +31,10 @@ View example of the detached tooltips pattern
 In browsers that support [CSS anchor positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning), the message of a tooltip stays within the viewport, and its arrow stays against the trigger:
 
 - A message that is wider than the viewport wraps.
-- The default, `p-tooltip--btm-right`, `p-tooltip--top-left` and `p-tooltip--top-right` tooltips that would overflow the edge of the screen open on the other side of their trigger instead. If they do not fit on either side, they are placed against the left edge of the viewport.
+- Top and bottom tooltips that would overflow the edge of the screen open on the other side of their trigger instead. If they do not fit on either side, they are placed against the left edge of the viewport.
 - The `p-tooltip--left` and `p-tooltip--right` tooltips wrap to the space beside their trigger.
 
-The centered tooltips (`p-tooltip--btm-center` and `p-tooltip--top-center`) are not repositioned, and other browsers show all tooltips where they were placed before. In those cases, keep the message short so that it fits within the screen.
+Other browsers show all tooltips where they were placed before. In those cases, keep the message short so that it fits within the screen.
 
 ## Theming
 
