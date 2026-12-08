@@ -53,7 +53,7 @@ jobs:
       - name: Check server status
         run: curl localhost:${PORT}/_status/check -I
       - name: Cypress run
-        uses: cypress-io/github-action@v4
+        uses: cypress-io/github-action@v7.4.11
         with:
           config: baseUrl=http://localhost:${{ env.PORT }}
 
