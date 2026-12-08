@@ -9,6 +9,25 @@ $triangle-height: $sp-unit;
 $tooltip-overlay-bottom-border-radius: 100% 100% 0% 0%;
 $tooltip-overlay-top-border-radius: 0% 0% 100% 100%;
 
+// Overlay shapes, by the side of the trigger the message opens on and its
+// alignment with the trigger
+$tooltip-overlay-border-radii: (
+  below: (
+    start: 10% 90% 0% 100% / $tooltip-overlay-bottom-border-radius,
+    center: 50% 50% 0% 100% / $tooltip-overlay-bottom-border-radius,
+    end: 90% 10% 0% 100% / $tooltip-overlay-bottom-border-radius,
+  ),
+  above: (
+    start: 0% 100% 90% 10% / $tooltip-overlay-top-border-radius,
+    center: 100% 0% 50% 50% / $tooltip-overlay-top-border-radius,
+    end: 100% 0% 10% 90% / $tooltip-overlay-top-border-radius,
+  ),
+);
+
+@function vf-p-tooltip-overlay-border-radius($vertical, $inline) {
+  @return map-get(map-get($tooltip-overlay-border-radii, $vertical), $inline);
+}
+
 @mixin vf-p-tooltips {
   %tooltip {
     position: relative;
@@ -91,7 +110,7 @@ $tooltip-overlay-top-border-radius: 0% 0% 100% 100%;
 
     // hover overlay
     &::after {
-      border-radius: 10% 90% 0% 100% / $tooltip-overlay-bottom-border-radius;
+      border-radius: vf-p-tooltip-overlay-border-radius(below, start);
       content: '';
       height: 2 * $triangle-height;
       left: 0;
@@ -121,7 +140,7 @@ $tooltip-overlay-top-border-radius: 0% 0% 100% 100%;
 
       // hover overlay
       &::after {
-        border-radius: 50% 50% 0% 100% / $tooltip-overlay-bottom-border-radius;
+        border-radius: vf-p-tooltip-overlay-border-radius(below, center);
         height: 2 * $triangle-height;
       }
     }
@@ -147,7 +166,7 @@ $tooltip-overlay-top-border-radius: 0% 0% 100% 100%;
 
       // hover overlay
       &::after {
-        border-radius: 90% 10% 0% 100% / $tooltip-overlay-bottom-border-radius;
+        border-radius: vf-p-tooltip-overlay-border-radius(below, end);
         height: 2 * $triangle-height;
       }
     }
@@ -179,7 +198,7 @@ $tooltip-overlay-top-border-radius: 0% 0% 100% 100%;
 
       // hover overlay
       &::after {
-        border-radius: 0% 100% 90% 10% / $tooltip-overlay-top-border-radius;
+        border-radius: vf-p-tooltip-overlay-border-radius(above, start);
         bottom: -2 * $triangle-height;
         height: 2 * $triangle-height;
         top: auto;
@@ -215,7 +234,7 @@ $tooltip-overlay-top-border-radius: 0% 0% 100% 100%;
 
       // hover overlay
       &::after {
-        border-radius: 100% 0% 50% 50% / $tooltip-overlay-top-border-radius;
+        border-radius: vf-p-tooltip-overlay-border-radius(above, center);
         bottom: -2 * $triangle-height;
         height: 2 * $triangle-height;
         top: auto;
@@ -251,7 +270,7 @@ $tooltip-overlay-top-border-radius: 0% 0% 100% 100%;
 
       // hover overlay
       &::after {
-        border-radius: 100% 0% 10% 90% / $tooltip-overlay-top-border-radius;
+        border-radius: vf-p-tooltip-overlay-border-radius(above, end);
         bottom: -2 * $triangle-height;
         height: 2 * $triangle-height;
         top: auto;
@@ -345,14 +364,15 @@ $tooltip-overlay-top-border-radius: 0% 0% 100% 100%;
 // Keep tooltips within the viewport.
 //
 // Where the browser supports CSS anchor positioning, the message and its arrow
-// are positioned relative to the trigger, and the message stays within the
-// viewport:
+// are positioned relative to the trigger and adapt to the viewport:
 // - Messages that do not fit wrap.
-// - Top and bottom tooltips flip to the other side of the trigger, and move
-//   against the edge of the viewport if neither side fits.
+// - Where anchored container queries are also supported, top and bottom
+//   tooltips flip to the other side of the trigger. Otherwise, they keep their
+//   original vertical placement.
+// - Messages move against the edge of the viewport if neither inline side fits.
 // - Left and right tooltips wrap to the space beside the trigger.
 // The arrow always stays against the trigger.
-// Other browsers keep the placement above.
+// Other browsers keep their original placement.
 $tooltip-gap: 13px; // distance between the trigger and the message
 
 // Position the message of a tooltip opening above or below its trigger
@@ -373,14 +393,42 @@ $tooltip-gap: 13px; // distance between the trigger and the message
   }
 }
 
+// Point the arrow towards the trigger
+@mixin vf-p-tooltip-arrow-direction($vertical) {
+  @if $vertical == above {
+    border-bottom: $triangle-height solid transparent;
+    border-top: $triangle-height solid $colors--theme--background-alt;
+  } @else {
+    border-bottom: $triangle-height solid $colors--theme--background-alt;
+    border-top: 0;
+  }
+}
+
+// Place the hover overlay between the message and the trigger
+@mixin vf-p-tooltip-overlay-vertical($vertical, $inline) {
+  border-radius: vf-p-tooltip-overlay-border-radius($vertical, $inline);
+
+  @if $vertical == above {
+    bottom: -2 * $triangle-height;
+    top: auto;
+  } @else {
+    bottom: auto;
+    top: -2 * $triangle-height;
+  }
+}
+
+// Matches a message that has flipped to the other side of its trigger. The
+// query is interpolated, as some Sass parsers reject anchored().
+$tooltip-flipped-query: 'anchored(fallback: flip-block) or anchored(fallback: flip-block flip-inline)';
+
 // Shared by all tooltips that stay within the viewport
 @mixin vf-p-tooltip-anchored($selector) {
   // A message wider than the viewport wraps. These have a
   // low specificity, so that tooltips can still set their own width.
   :where(#{$selector}) .p-tooltip__message {
     max-width: 100%;
-    white-space: pre-wrap;
     overflow-wrap: anywhere;
+    white-space: pre-wrap;
     width: max-content;
   }
 
@@ -409,16 +457,30 @@ $tooltip-gap: 13px; // distance between the trigger and the message
 
 // Tooltips aligned with an edge of the trigger
 @mixin vf-p-tooltip-aligned($selector, $vertical, $inline) {
+  $flipped: if($vertical == above, below, above);
+  $fit: --p-tooltip-fit-#{$vertical};
+  $fallbacks: $fit;
+  $flip-fallbacks: flip-block, $fit;
+
+  @if $inline != center {
+    $fallbacks: flip-inline, $fit;
+    $flip-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline,
+      $fit;
+  }
+
   @include vf-p-tooltip-anchored($selector);
 
   #{$selector} .p-tooltip__message {
-    @if $inline == center {
-position-try-fallbacks: flip-block;
-    } @else {
-      position-try-fallbacks:
-        flip-block,
-        flip-inline,
-        --p-tooltip-fit-#{$vertical};
+    position-try-fallbacks: $fallbacks;
+
+    // Flipping vertically needs anchored container queries, to flip the arrow
+    // and hover overlay with the message
+    @supports (container-type: anchored) {
+      container-type: anchored;
+      position-try-fallbacks: $flip-fallbacks;
     }
 
     @include vf-p-tooltip-vertical($vertical);
@@ -446,6 +508,19 @@ position-try-fallbacks: flip-block;
         left: anchor(center);
         margin-left: -$triangle-height;
         right: auto;
+      }
+    }
+  }
+
+  @supports (container-type: anchored) {
+    @container #{$tooltip-flipped-query} {
+      #{$selector} .p-tooltip__message::before {
+        @include vf-p-tooltip-arrow-vertical($flipped);
+        @include vf-p-tooltip-arrow-direction($flipped);
+      }
+
+      #{$selector} .p-tooltip__message::after {
+        @include vf-p-tooltip-overlay-vertical($flipped, $inline);
       }
     }
   }
