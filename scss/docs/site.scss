@@ -5,3 +5,34 @@
 
 // import cookie policy
 @import '@canonical/cookie-policy/build/css/cookie-policy';
+
+// Documentation-only inline link styling (excluded from published Vanilla CSS).
+// Scoped to .l-docs__main main so header, footer, side-navigation, title tabs,
+// and table of contents remain untouched.
+// stylelint-disable selector-max-type -- documentation content links are unclassed anchors
+.l-docs__main main {
+  // Style prose links (including .p-link--soft and .p-button--link) while excluding
+  // UI component controls so their native Vanilla rest/hover/focus styles apply directly.
+  a:not(
+      .js-example,
+      [class*='p-button'],
+      [class*='pagination__link'],
+      [class*='navigation__link'],
+      .p-tabs__link,
+      [class*='p-chip'],
+      .p-list-tree__link,
+      .p-top__link,
+      .p-code-snippet__header a
+    ),
+  a.p-button--link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.075em;
+
+    &:hover,
+    &:active {
+      text-decoration-thickness: 2px;
+    }
+  }
+}
+// stylelint-enable selector-max-type
