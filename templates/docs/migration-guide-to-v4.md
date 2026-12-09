@@ -123,7 +123,7 @@ This change is automatic and doesn’t require any migration unless you have ove
 
 If you are using the `$color-brand` or `$color-accent` variable in any custom styles or components, make sure to verify they work as expected and review them with visual designer to make sure the new colours are used correctly.
 
-If you are using the old Suru strips (`.p-strip--suru` or `.p-strup--suru-topped`) make sure to test them to see if they still work well with the new colours. If you were depending on them using the old dark grey, you can revert to that by chaning the value of `$color-suru-middle` variable to `#333`.
+If you are using the old Suru strips (`.p-strip--suru` or `.p-strip--suru-topped`) make sure to test them to see if they still work well with the new colours. If you were depending on them using the old dark grey, you can revert to that by changing the value of `$color-suru-middle` variable to `#333`.
 
 ## Removed rounded corners
 
