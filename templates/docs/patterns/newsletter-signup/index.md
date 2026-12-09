@@ -199,7 +199,7 @@ The `vf_newsletter_signup` Jinja macro can be used to generate a Newsletter sign
           <code>N/A</code>
         </td>
         <td>
-          The ID passed to the form element. For example <code>mktoForm_XXXX</code>
+          The numeric Marketo form ID, for example <code>4960</code>. It is used as the form element <code>id</code> and submitted as the <code>formid</code> value. If a <code>mktoForm_</code> prefix is passed (for example <code>mktoForm_4960</code>), it is removed from the submitted value, as Marketo requires the numeric ID.
         </td>
       </tr>
       <tr>
