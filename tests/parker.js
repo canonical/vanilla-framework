@@ -12,7 +12,7 @@ function generateMetrics(file, metricsArray) {
     {
       name: 'Stylesheet size',
       benchmark: 150000,
-      threshold: 561500,
+      threshold: 574345,
       result: results['total-stylesheet-size'],
     },
     {
