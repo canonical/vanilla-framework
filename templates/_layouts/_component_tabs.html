@@ -3,17 +3,17 @@
   <ul class="p-tabs__list">
     <li class="p-tabs__item">
       <a href="/docs/{{ slug }}" class="p-tabs__link" {% if "/docs/" in path and "/accessibility" not in path
-        and "/design-guidelines" not in path %}aria-selected="true" {% endif %}>Implementation</a>
+        and "/design-guidelines" not in path %}aria-current="page" {% endif %}>Implementation</a>
     </li>
     {% if page_tabs.accessibility %}
     <li class="p-tabs__item">
       <a href="/docs/{{ slug }}/accessibility" class="p-tabs__link" {% if "/accessibility" in path
-        %}aria-selected="true" {% endif %}>Accessibility</a>
+        %}aria-current="page" {% endif %}>Accessibility</a>
     </li>
     {% endif %}
     {% if page_tabs.design_guidelines %}
     <li class="p-tabs__item">
-      <a href="/docs/{{ slug }}/design-guidelines" class="p-tabs__link" {% if "/design-guidelines" in path %}aria-selected="true" {% endif%}>Design guidelines</a>
+      <a href="/docs/{{ slug }}/design-guidelines" class="p-tabs__link" {% if "/design-guidelines" in path %}aria-current="page" {% endif%}>Design guidelines</a>
     </li>
     {% endif %}
   </ul>
