@@ -39,7 +39,7 @@ You can pass an array of 2, 3 or 4 data spotlight block objects to this pattern.
 {
   "stat": "text" (required),
   "unit": "unit-of-measure" (optional),
-  "headline": "text" (optional),
+  "headline": "text" (required),
   "description": "text" (optional),
   "link": {
     "url": "link-url",
@@ -51,7 +51,7 @@ You can pass an array of 2, 3 or 4 data spotlight block objects to this pattern.
 ### Statistic
 
 The `stat` is limited to 7 characters, and can only contain numerals and the following special characters:
-`+` `-` `~` `<` `>` `%` `.` `,` `x` `×` `/` `:`. Any words should go in the `unit` or the `headline`.
+`+` `-` `~` `<` `>` `%` `$` `€` `£` `.` `,` `x` `×` `/` `:`. Any words should go in the `unit` or the `headline`.
 
 ### Unit of measure
 
@@ -73,6 +73,7 @@ The macro displays a negative [notification](/docs/patterns/notification) above 
 - the number of blocks is not 2, 3 or 4. In this case the section itself is not rendered
 - a `stat` is longer than 7 characters, or contains characters that are not allowed
 - a `unit` is not an approved unit
+- a block has no `headline`
 
 ## Variants
 
@@ -114,12 +115,6 @@ View example of the data spotlight without CTA
 
 <div class="embedded-example"><a href="/docs/examples/patterns/data-spotlight/no-cta-description.html" class="js-example" data-lang="jinja">
 View example of the data spotlight without CTA and description
-</a></div>
-
-### Only statistics
-
-<div class="embedded-example"><a href="/docs/examples/patterns/data-spotlight/only-statistics.html" class="js-example" data-lang="jinja">
-View example of the data spotlight with only statistics
 </a></div>
 
 ### Link style heading

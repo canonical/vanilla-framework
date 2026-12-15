@@ -6,7 +6,7 @@
     - blocks (array<object>) (required): List of 2, 3 or 4 stat blocks to be displayed in the section. Each block is an object with the following properties:
       - stat (string) (required): The main statistic to be highlighted. Numerals and special characters only, up to 7 characters.
       - unit (string) (optional): The unit of measure displayed after the statistic. Must be one of `approved_units`.
-      - headline (string) (optional): The headline text for the block.
+      - headline (string) (required): The headline text for the block.
       - description (string) (optional): The description text for the block.
       - link (object) (optional): A dictionary with 'url' and 'text' keys for the link.
         - url (string) (required if link is provided): The URL for the link.
@@ -19,7 +19,7 @@
   {#- Abbreviated units follow the statistic without a space ("30min"), all others are separated by one ("30 minutes") -#}
   {%- set abbreviated_units = ["sec", "min", "hr", "hrs", "mth", "mths"] -%}
   {%- set approved_units = abbreviated_units + ["second", "seconds", "minute", "minutes", "hour", "hours", "day", "days", "week", "weeks", "month", "months", "year", "years", "quarter", "million", "millions", "billion", "billions"] -%}
-  {%- set stat_characters = "0123456789+-~<>%.,x×/: " -%}
+  {%- set stat_characters = "0123456789+-~<>%$€£.,x×/: " -%}
   {%- set stat_max_length = 7 -%}
 
   {%- set errors = [] -%}
@@ -40,6 +40,9 @@
     {%- endif -%}
     {%- if block_unit and block_unit not in approved_units -%}
       {%- set _ = errors.append(block_name ~ ": '" ~ block_unit ~ "' is not an approved unit.") -%}
+    {%- endif -%}
+    {%- if not block.get("headline", "") | trim -%}
+      {%- set _ = errors.append(block_name ~ ": the headline is required.") -%}
     {%- endif -%}
   {%- endfor -%}
 
