@@ -57,10 +57,10 @@ The `stat` is limited to 7 characters, and can only contain numerals and the fol
 
 Use `unit` to display a unit of measure after the statistic. It must be one of the following approved units:
 
-| Units                                                                                                                  | Spacing                                 | Example      |
-| ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ------------ |
-| `sec`, `min`, `hr`, `hrs`, `mth`, `mths`                                                                               | Follows the statistic without a space   | `30min`      |
-| `second(s)`, `minute(s)`, `hour(s)`, `day(s)`, `week(s)`, `month(s)`, `year(s)`, `quarter`, `million(s)`, `billion(s)` | Separated from the statistic by a space | `30 minutes` |
+| Units                                                                                                                                                                                  | Spacing                                 | Example        |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | -------------- |
+| `sec`, `min`, `hr`, `hrs`, `mth`, `mths`, `M` (million), `B` (billion)                                                                                                                 | Follows the statistic without a space   | `30min`, `$5M` |
+| `second`, `seconds`, `minute`, `minutes`, `hour`, `hours`, `day`, `days`, `week`, `weeks`, `month`, `months`, `year`, `years`, `quarter`, `million`, `millions`, `billion`, `billions` | Separated from the statistic by a space | `30 minutes`   |
 
 <div class="embedded-example"><a href="/docs/examples/patterns/data-spotlight/with-units.html" class="js-example" data-lang="jinja">
 View example of the data spotlight with units
@@ -68,9 +68,11 @@ View example of the data spotlight with units
 
 ### Content checks
 
-The macro displays a negative [notification](/docs/patterns/notification) above the section, listing what needs to be fixed, when:
+When Flask's debug mode is on (`FLASK_DEBUG=true`), the macro displays a negative [notification](/docs/patterns/notification) above the section, listing what needs to be fixed. It is not displayed on live sites, where debug mode is off.
 
-- the number of blocks is not 2, 3 or 4. In this case the section itself is not rendered
+The notification is displayed when:
+
+- the number of blocks is not 2, 3 or 4. In this case the section itself is not rendered, including on live sites
 - a `stat` is longer than 7 characters, or contains characters that are not allowed
 - a `unit` is not an approved unit
 - a block has no `headline`

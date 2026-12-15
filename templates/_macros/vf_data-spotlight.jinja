@@ -13,11 +13,12 @@
         - text (string) (required if link is provided): The text for the link.
 
   Content that breaks the rules above is reported in a negative notification rendered before the section.
-  If the number of blocks is not supported, only the notification is rendered.
+  The notification is only rendered in Flask's debug mode, so that it is never displayed on live sites.
+  If the number of blocks is not supported, the section is not rendered.
 #}
 {%- macro vf_data_spotlight(title={}, blocks=[]) -%}
   {#- Abbreviated units follow the statistic without a space ("30min"), all others are separated by one ("30 minutes") -#}
-  {%- set abbreviated_units = ["sec", "min", "hr", "hrs", "mth", "mths"] -%}
+  {%- set abbreviated_units = ["sec", "min", "hr", "hrs", "mth", "mths", "M", "B"] -%}
   {%- set approved_units = abbreviated_units + ["second", "seconds", "minute", "minutes", "hour", "hours", "day", "days", "week", "weeks", "month", "months", "year", "years", "quarter", "million", "millions", "billion", "billions"] -%}
   {%- set stat_characters = "0123456789+-~<>%$€£.,x×/: " -%}
   {%- set stat_max_length = 7 -%}
@@ -58,7 +59,9 @@
     {%- endif -%}
   {%- endmacro -%}
 
-  {%- if errors | length > 0 -%}
+  {#- `config` is a global in Flask, it may not be available in other Jinja environments -#}
+  {%- set is_debug = config is defined and config.DEBUG -%}
+  {%- if is_debug and errors | length > 0 -%}
     <div class="u-fixed-width">
       <div class="p-notification--negative">
         <div class="p-notification__content">
