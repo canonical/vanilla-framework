@@ -12,10 +12,10 @@ The data spotlight is a pattern where key statistics serve as the main content, 
 
 It is composed of the following elements:
 
-| Element               | Description                    |
-| --------------------- | ------------------------------ |
-| Title (**required**)  | Main heading text (**h2**)     |
-| Blocks (**required**) | Array of data spotlight blocks |
+| Element               | Description                              |
+| --------------------- | ---------------------------------------- |
+| Title (**required**)  | Main heading text (**h2**)               |
+| Blocks (**required**) | Array of 2, 3 or 4 data spotlight blocks |
 
 <div class="embedded-example"><a href="/docs/examples/patterns/data-spotlight/4-blocks.html" class="js-example" data-lang="jinja">
 View example of the data spotlight
@@ -33,11 +33,12 @@ View example of the data spotlight with linked title
 
 ## Data Spotlight Blocks
 
-You can pass an array of data spotlight block objects to this pattern.
+You can pass an array of 2, 3 or 4 data spotlight block objects to this pattern.
 
 ```json
 {
   "stat": "text" (required),
+  "unit": "unit-of-measure" (optional),
   "headline": "text" (optional),
   "description": "text" (optional),
   "link": {
@@ -46,6 +47,32 @@ You can pass an array of data spotlight block objects to this pattern.
   } (optional)
 }
 ```
+
+### Statistic
+
+The `stat` is limited to 7 characters, and can only contain numerals and the following special characters:
+`+` `-` `~` `<` `>` `%` `.` `,` `x` `×` `/` `:`. Any words should go in the `unit` or the `headline`.
+
+### Unit of measure
+
+Use `unit` to display a unit of measure after the statistic. It must be one of the following approved units:
+
+| Units                                                                                                                  | Spacing                                 | Example      |
+| ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ------------ |
+| `sec`, `min`, `hr`, `hrs`, `mth`, `mths`                                                                               | Follows the statistic without a space   | `30min`      |
+| `second(s)`, `minute(s)`, `hour(s)`, `day(s)`, `week(s)`, `month(s)`, `year(s)`, `quarter`, `million(s)`, `billion(s)` | Separated from the statistic by a space | `30 minutes` |
+
+<div class="embedded-example"><a href="/docs/examples/patterns/data-spotlight/with-units.html" class="js-example" data-lang="jinja">
+View example of the data spotlight with units
+</a></div>
+
+### Content checks
+
+The macro displays a negative [notification](/docs/patterns/notification) above the section, listing what needs to be fixed, when:
+
+- the number of blocks is not 2, 3 or 4. In this case the section itself is not rendered
+- a `stat` is longer than 7 characters, or contains characters that are not allowed
+- a `unit` is not an approved unit
 
 ## Variants
 
@@ -184,7 +211,7 @@ below.
           <code>[]</code>
         </td>
         <td>
-          Array of blocks to display in the section. See <a href="#data-spotlight-blocks">Data Spotlight Blocks</a> for configuration details.
+          Array of 2, 3 or 4 blocks to display in the section. See <a href="#data-spotlight-blocks">Data Spotlight Blocks</a> for configuration details.
         </td>
       </tr>
     </tbody>
