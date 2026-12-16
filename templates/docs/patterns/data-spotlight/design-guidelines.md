@@ -16,6 +16,6 @@ The data spotlight pattern highlights key numbers and statistics in a visually p
 
 ### When not to use
 
-- When the content is descriptive text rather than numeric data, please use Text spotlight instead
+- When the content is descriptive text rather than numeric data, please use [Text spotlight](/docs/patterns/text-spotlight) instead
 - When you have fewer than 2 or more than 4 stats
 - When detailed explanations are required instead of concise highlights

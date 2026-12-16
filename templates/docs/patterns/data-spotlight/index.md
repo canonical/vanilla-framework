@@ -53,6 +53,8 @@ You can pass an array of 2, 3 or 4 data spotlight block objects to this pattern.
 The `stat` should have a maximum of 7 characters, and only contain numerals and the following special characters:
 `+` `-` `~` `<` `>` `%` `$` `€` `£` `.` `,` `x` `×` `/` `:`. Any words should go in the `unit` or the `headline`.
 
+For example, "Up to 15 years" becomes `15` with the unit `years`. Put "Up to" in the headline, or use `~15`. Things you count, such as clusters or users, go in the headline: `200+` with the headline "Clusters".
+
 ### Unit of measure
 
 Use `unit` to display a unit of measure after the statistic. It should be one of the following approved units:
@@ -65,6 +67,12 @@ Use `unit` to display a unit of measure after the statistic. It should be one of
 <div class="embedded-example"><a href="/docs/examples/patterns/data-spotlight/with-units.html" class="js-example" data-lang="jinja">
 View example of the data spotlight with units
 </a></div>
+
+If you need a unit that isn't in this list, please [suggest it](https://github.com/canonical/vanilla-framework/issues/new/choose).
+
+### Headline
+
+The `headline` is required on every block, and should have a maximum of 20 characters.
 
 ## Variants
 
