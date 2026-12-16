@@ -33,7 +33,7 @@ View example of the data spotlight with linked title
 
 ## Data Spotlight Blocks
 
-You can pass an array of 2, 3 or 4 data spotlight block objects to this pattern.
+You can pass an array of 2, 3 or 4 data spotlight block objects to this pattern. The section is not rendered with any other number of blocks.
 
 ```json
 {
@@ -50,12 +50,12 @@ You can pass an array of 2, 3 or 4 data spotlight block objects to this pattern.
 
 ### Statistic
 
-The `stat` is limited to 7 characters, and can only contain numerals and the following special characters:
+The `stat` should have a maximum of 7 characters, and only contain numerals and the following special characters:
 `+` `-` `~` `<` `>` `%` `$` `€` `£` `.` `,` `x` `×` `/` `:`. Any words should go in the `unit` or the `headline`.
 
 ### Unit of measure
 
-Use `unit` to display a unit of measure after the statistic. It must be one of the following approved units:
+Use `unit` to display a unit of measure after the statistic. It should be one of the following approved units:
 
 | Units                                                                                                                                                                                  | Spacing                                 | Example        |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | -------------- |
@@ -65,17 +65,6 @@ Use `unit` to display a unit of measure after the statistic. It must be one of t
 <div class="embedded-example"><a href="/docs/examples/patterns/data-spotlight/with-units.html" class="js-example" data-lang="jinja">
 View example of the data spotlight with units
 </a></div>
-
-### Content checks
-
-When Flask's debug mode is on (`FLASK_DEBUG=true`), the macro displays a negative [notification](/docs/patterns/notification) above the section, listing what needs to be fixed. It is not displayed on live sites, where debug mode is off.
-
-The notification is displayed when:
-
-- the number of blocks is not 2, 3 or 4. In this case the section itself is not rendered, including on live sites
-- a `stat` is longer than 7 characters, or contains characters that are not allowed
-- a `unit` is not an approved unit
-- a block has no `headline`
 
 ## Variants
 
