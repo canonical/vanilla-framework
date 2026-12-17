@@ -33,7 +33,7 @@ View example of the data spotlight with linked title
 
 ## Data Spotlight Blocks
 
-You can pass an array of 2, 3 or 4 data spotlight block objects to this pattern. The section is not rendered with any other number of blocks.
+You can pass an array of 2, 3 or 4 data spotlight block objects to this pattern. With any other number of blocks, the section is not rendered, and an HTML comment is output in its place.
 
 ```json
 {

@@ -12,7 +12,7 @@
         - url (string) (required if link is provided): The URL for the link.
         - text (string) (required if link is provided): The text for the link.
 
-  If the number of blocks is not supported, the section is not rendered.
+  If the number of blocks is not supported, the section is not rendered, and an HTML comment is output in its place.
 #}
 {%- macro vf_data_spotlight(title={}, blocks=[]) -%}
   {#- Abbreviated units follow the statistic without a space ("30min"), all others are separated by one ("30 minutes") -#}
@@ -70,5 +70,7 @@
       {%- endfor -%}
     </div>
   </section>
+  {%- else -%}
+  <!-- vf_data_spotlight: section not rendered, as the number of blocks is {{ blocks | length }}. Use 2, 3 or 4 blocks. -->
   {%- endif -%}
 {%- endmacro -%}
