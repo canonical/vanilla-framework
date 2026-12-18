@@ -12,10 +12,10 @@ The data spotlight is a pattern where key statistics serve as the main content, 
 
 It is composed of the following elements:
 
-| Element               | Description                    |
-| --------------------- | ------------------------------ |
-| Title (**required**)  | Main heading text (**h2**)     |
-| Blocks (**required**) | Array of data spotlight blocks |
+| Element               | Description                              |
+| --------------------- | ---------------------------------------- |
+| Title (**required**)  | Main heading text (**h2**)               |
+| Blocks (**required**) | Array of 2, 3 or 4 data spotlight blocks |
 
 <div class="embedded-example"><a href="/docs/examples/patterns/data-spotlight/4-blocks.html" class="js-example" data-lang="jinja">
 View example of the data spotlight
@@ -33,12 +33,13 @@ View example of the data spotlight with linked title
 
 ## Data Spotlight Blocks
 
-You can pass an array of data spotlight block objects to this pattern.
+You can pass an array of 2, 3 or 4 data spotlight block objects to this pattern. With any other number of blocks, the section is not rendered, and an HTML comment is output in its place.
 
 ```json
 {
   "stat": "text" (required),
-  "headline": "text" (optional),
+  "unit": "unit-of-measure" (optional),
+  "headline": "text" (required),
   "description": "text" (optional),
   "link": {
     "url": "link-url",
@@ -46,6 +47,32 @@ You can pass an array of data spotlight block objects to this pattern.
   } (optional)
 }
 ```
+
+### Statistic
+
+The `stat` should have a maximum of 7 characters, and only contain numerals and the following special characters:
+`+` `-` `~` `<` `>` `%` `$` `€` `£` `.` `,` `x` `×` `/` `:`. Any words should go in the `unit` or the `headline`.
+
+For example, "Up to 15 years" becomes `15` with the unit `years`. Put "Up to" in the headline, or use `~15`. Things you count, such as clusters or users, go in the headline: `200+` with the headline "Clusters".
+
+### Unit of measure
+
+Use `unit` to display a unit of measure after the statistic. It should be one of the following approved units:
+
+| Units                                                                                                                                                                                  | Spacing                                 | Example        |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | -------------- |
+| `sec`, `min`, `hr`, `hrs`, `mth`, `mths`, `M` (million), `B` (billion)                                                                                                                 | Follows the statistic without a space   | `30min`, `$5M` |
+| `second`, `seconds`, `minute`, `minutes`, `hour`, `hours`, `day`, `days`, `week`, `weeks`, `month`, `months`, `year`, `years`, `quarter`, `million`, `millions`, `billion`, `billions` | Separated from the statistic by a space | `30 minutes`   |
+
+<div class="embedded-example"><a href="/docs/examples/patterns/data-spotlight/with-units.html" class="js-example" data-lang="jinja">
+View example of the data spotlight with units
+</a></div>
+
+If you need a unit that isn't in this list, please [suggest it](https://github.com/canonical/vanilla-framework/issues/new/choose).
+
+### Headline
+
+The `headline` is required on every block, and should have a maximum of 20 characters.
 
 ## Variants
 
@@ -87,12 +114,6 @@ View example of the data spotlight without CTA
 
 <div class="embedded-example"><a href="/docs/examples/patterns/data-spotlight/no-cta-description.html" class="js-example" data-lang="jinja">
 View example of the data spotlight without CTA and description
-</a></div>
-
-### Only statistics
-
-<div class="embedded-example"><a href="/docs/examples/patterns/data-spotlight/only-statistics.html" class="js-example" data-lang="jinja">
-View example of the data spotlight with only statistics
 </a></div>
 
 ### Link style heading
@@ -184,7 +205,7 @@ below.
           <code>[]</code>
         </td>
         <td>
-          Array of blocks to display in the section. See <a href="#data-spotlight-blocks">Data Spotlight Blocks</a> for configuration details.
+          Array of 2, 3 or 4 blocks to display in the section. See <a href="#data-spotlight-blocks">Data Spotlight Blocks</a> for configuration details.
         </td>
       </tr>
     </tbody>
