@@ -20,7 +20,7 @@ We use the [GitHub issues](https://github.com/canonical/vanilla-framework/issues
 
 When [submitting a new issue](https://github.com/canonical/vanilla-framework/issues/new/choose), please check that it hasn't already been raised by someone else. We've provided a template for new issues which will help you structure your issue to ensure it can be picked up and actioned easily.
 
-Please provide as much information possible detailing what you're currently experiencing and what you'd expect to experience.
+Please provide as much information as possible detailing what you're currently experiencing and what you'd expect to experience.
 
 ## [Working with the Vanilla project](/guides/hacking.md)
 
