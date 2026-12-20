@@ -1,0 +1,40 @@
+{% extends "_layouts/examples.html" %}
+{% from "_macros/vf_data-spotlight.jinja" import vf_data_spotlight %}
+
+{% block title %}Data spotlight / With units{% endblock %}
+{% block standalone_css %}patterns_all{% endblock %}
+
+{% block content %}
+
+{{ vf_data_spotlight(
+  title={
+    "text": "Canonical openstack in numbers",
+  },
+  blocks=[
+    {
+      "stat": "~30",
+      "unit": "min",
+      "headline": "To spin it up",
+      "description": "Abbreviated units follow the statistic without a space",
+    },
+    {
+      "stat": "15",
+      "unit": "years",
+      "headline": "Of security updates",
+      "description": "Units written in full are separated from the statistic by a space",
+    },
+    {
+      "stat": "1.5",
+      "unit": "million",
+      "headline": "Cores in production",
+      "description": "Large numbers can be shortened with a unit",
+    },
+    {
+      "stat": "$5",
+      "unit": "M",
+      "headline": "Saved per year",
+      "description": "M and B are the short forms of million and billion",
+    }
+  ],
+) }}
+{% endblock %}

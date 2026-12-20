@@ -1,22 +1,25 @@
-{# 
+{#
   Parameters:
     - title (object) (required): A dictionary with the title configuration.
       - text (string) (required): The text to be displayed as the title.
       - link_attrs (object) (optional): A dictionary of link attributes for the title.
-    - blocks (array<object>) (required): List of stat blocks to be displayed in the section. Each block is an object with the following properties:
-      - stat (string) (required): The main statistic to be highlighted.
-      - headline (string) (optional): The headline text for the block.
+    - blocks (array<object>) (required): List of 2, 3 or 4 stat blocks to be displayed in the section. Each block is an object with the following properties:
+      - stat (string) (required): The main statistic to be highlighted. Should only contain numerals and special characters, up to 7 characters.
+      - unit (string) (optional): The unit of measure displayed after the statistic. Should be one of the approved units listed in the docs.
+      - headline (string) (required): The headline text for the block.
       - description (string) (optional): The description text for the block.
       - link (object) (optional): A dictionary with 'url' and 'text' keys for the link.
         - url (string) (required if link is provided): The URL for the link.
         - text (string) (required if link is provided): The text for the link.
+
+  If the number of blocks is not supported, the section is not rendered, and an HTML comment is output in its place.
 #}
 {%- macro vf_data_spotlight(title={}, blocks=[]) -%}
-  {%- set variant = (blocks | length | string) + "-blocks" -%}
-  {%- if variant not in ['2-blocks', '3-blocks', '4-blocks'] -%}
-    {%- set variant = "4-blocks" -%}
-  {%- endif -%}
+  {#- Abbreviated units follow the statistic without a space ("30min"), all others are separated by one ("30 minutes") -#}
+  {%- set abbreviated_units = ["sec", "min", "hr", "hrs", "mth", "mths", "M", "B"] -%}
+
   {%- macro _title(title={}) -%}
+    {%- if title.get('text', '') | trim | length > 0 -%}
     <h2 class="p-muted-heading">
       {%- if "link_attrs" in title and "href" in title.get("link_attrs", {}) -%}
         <a {% for attr, value in title.get("link_attrs", {}).items() -%} {{ attr }}="{{ value }}" {%- endfor -%}>{{- title.get('text', '') -}}</a>
@@ -24,7 +27,11 @@
         {{- title.get('text', '') -}}
       {%- endif -%}
     </h2>
+    {%- endif -%}
   {%- endmacro -%}
+
+  {%- if blocks | length in [2, 3, 4] -%}
+  {%- set variant = (blocks | length | string) + "-blocks" -%}
   <section class="p-section p-data-spotlight--{{ variant }}">
     {%- if variant == '4-blocks' -%}
       <div class="u-fixed-width">{{- _title(title) -}}</div>
@@ -38,12 +45,13 @@
       {%- for block in blocks -%}
         {%- set has_headline = block.get("headline", "") | trim -%}
         {%- set has_description = block.get("description", "") | trim -%}
+        {%- set block_unit = block.get("unit", "") -%}
         {%- set block_link = block.get("link", {}) -%}
         {%- set has_block_link = "url" in block_link -%}
         <div class="p-equal-height-row__col u-no-margin--bottom p-data-spotlight__block">
           <div class="p-equal-height-row__item">
             <hr class="p-rule--highlight" />
-            <p class="p-heading--1 u-no-margin u-no-padding">{{ block.stat | safe }}</p>
+            <p class="p-heading--1 u-no-margin u-no-padding">{{ block.stat | safe }}{% if block_unit %}{{ "" if block_unit in abbreviated_units else " " }}{{ block_unit | e }}{% endif %}</p>
           </div>
           {%- if has_headline -%}
             <p class="p-equal-height-row__item p-heading--3 u-no-margin u-no-padding">{{ block.headline | safe }}</p>
@@ -55,11 +63,14 @@
           {%- endif -%}
           {%- if has_block_link -%}
             <div class="p-equal-height-row__item">
-              <a href="{{ block.link.url }}">{{ block.link.text | safe }}</a>
+              <p><a href="{{ block.link.url }}">{{ block.link.text | safe }}</a></p>
             </div>
           {%- endif -%}
         </div>
       {%- endfor -%}
     </div>
   </section>
+  {%- else -%}
+  <!-- vf_data_spotlight: section not rendered, as the number of blocks is {{ blocks | length }}. Use 2, 3 or 4 blocks. -->
+  {%- endif -%}
 {%- endmacro -%}
