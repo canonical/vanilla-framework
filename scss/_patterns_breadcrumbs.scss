@@ -16,9 +16,15 @@
   }
 
   .p-breadcrumbs__item {
-    @extend %small-caps-text;
+    @extend %default-text;
 
     display: inline-block;
+
+    [href] {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.075em;
+    }
 
     &:not(:first-of-type) {
       text-indent: $sph--large;
