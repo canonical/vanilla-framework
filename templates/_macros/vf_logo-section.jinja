@@ -8,18 +8,18 @@
 {%- macro _logo_block(logo_block_config={}) -%}
   <div class="u-fixed-width">
     <div class="p-logo-section">
-      <div class="p-logo-section__items">
+      <ul class="p-logo-section__items">
         {%- for logo in logo_block_config.get("item", {}).get("logos", []) -%}
-          <div class="p-logo-section__item">
+          <li class="p-logo-section__item">
             <img class="p-logo-section__logo" 
               {%- for attr, value in logo.items() -%} 
                 {% if attr != "class" %} 
                   {{ attr }}="{{ value }}" 
                 {%- endif -%} 
               {%- endfor -%} />
-          </div>
+          </li>
         {%- endfor -%}
-      </div>
+      </ul>
     </div>
   </div>
 {%- endmacro -%}
