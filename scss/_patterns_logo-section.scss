@@ -16,6 +16,14 @@
   // of just using .p-logo-section instead
   .p-logo-section,
   .p-logo-section--dense {
+    // the logo block macro renders the section itself as the list of logos
+    // stylelint-disable-next-line selector-max-type -- only reset when it is a list
+    &:is(ul) {
+      list-style: none;
+      margin: 0;
+      padding-left: 0;
+    }
+
     .p-logo-section__item {
       display: inline-block;
       margin: 0;
@@ -42,9 +50,13 @@
 
     .p-logo-section__items {
       line-height: 0; // prevent space between rows of inline logos
+      // the items are a list of logos, so reset the list styles
+      list-style: none;
+      margin: 0;
 
       // compensate for the negative margin on the logos
       padding-bottom: $logo-section-offset-small;
+      padding-left: 0;
       padding-top: $logo-section-offset-small;
 
       @media (min-width: $breakpoint-small) {

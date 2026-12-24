@@ -9,9 +9,9 @@
 {% macro vf_logo_block(logo_block_config={}) %}
   {%- set is_fixed_width = logo_block_config.get("is_fixed_width", true) != false -%}
   {%- if is_fixed_width -%}<div class="u-fixed-width">{%- endif -%}
-  <div class="p-logo-section">
+  <ul class="p-logo-section">
     {%- for logo in logo_block_config.get("logos", []) -%}
-      <div class="p-logo-section__item">
+      <li class="p-logo-section__item">
         <img class="p-logo-section__logo {{ logo.get("attrs", {}).get("class", "") -}}"
         {%- for attr, value in logo.get("attrs", {}).items() -%}
           {% if attr != "class" %}
@@ -22,8 +22,8 @@
         {%- if logo.get("has_line_break_after", false) -%}
           <br class="u-hide--small">
         {%- endif -%}
-      </div>
+      </li>
     {%- endfor -%}
-  </div>
+  </ul>
   {%- if is_fixed_width -%}</div>{%- endif -%}
 {% endmacro %}
