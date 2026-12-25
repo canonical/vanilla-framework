@@ -1,15 +1,19 @@
 @import 'settings';
 
+// color-scheme makes browser-drawn UI (like Chrome's autofill colors,
+// which use light-dark() and FieldText) follow the theme
 @mixin vf-theme-light {
   --vf-theme-light: var(--vf-FLAG-ON);
   --vf-theme-dark: var(--vf-FLAG-OFF);
   @include vf-theme-light--colors;
+  color-scheme: light;
 }
 
 @mixin vf-theme-dark {
   --vf-theme-light: var(--vf-FLAG-OFF);
   --vf-theme-dark: var(--vf-FLAG-ON);
   @include vf-theme-dark--colors;
+  color-scheme: dark;
 }
 
 @mixin vf-theme-paper {
@@ -17,6 +21,7 @@
   --vf-theme-light: var(--vf-FLAG-ON);
   --vf-theme-dark: var(--vf-FLAG-OFF);
   @include vf-theme-paper--colors;
+  color-scheme: light;
 }
 
 // Color themes
